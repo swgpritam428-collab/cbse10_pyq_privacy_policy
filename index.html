@@ -1,0 +1,436 @@
+import React, { useState } from 'react';
+import {
+  ArrowLeft,
+  ShieldCheck,
+  Database,
+  HardDrive,
+  Tv,
+  Users,
+  Lock,
+  SlidersHorizontal,
+  BookOpen,
+  Mail,
+  ExternalLink,
+  Download,
+  FileText,
+  RefreshCw,
+  Share2,
+  CheckCircle2,
+  AlertTriangle,
+  Copy,
+  Check
+} from 'lucide-react';
+
+interface PrivacyPolicyScreenProps {
+  onBack: () => void;
+}
+
+const POLICY_SECTIONS = [
+  {
+    id: 'info',
+    number: '1',
+    icon: FileText,
+    title: 'Information We Collect',
+    content: (
+      <>
+        <p>
+          <strong>CBSE 10 PYQ</strong> is built so students can access Class 10 Previous Year Question Papers, State Board resources, sample papers, and study notes without registering an account.
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 mt-2">
+          <li>
+            <strong>Personal Details:</strong> We do <em>not</em> ask for your name, phone number, address, email, or payment details to use the app.
+          </li>
+          <li>
+            <strong>App Preferences:</strong> Selected language (English, Hindi, or Bengali), bookmarked papers, and optional startup screen lock settings.
+          </li>
+          <li>
+            <strong>Uploaded Study Material:</strong> When you attach a PDF or edit categories, the file and metadata (file name, size, title, year) are stored so those papers remain accessible.
+          </li>
+          <li>
+            <strong>Advertising &amp; Technical Data:</strong> Third-party ad services like Google AdMob may automatically receive device model, OS version, IP address, approximate region, language, and advertising identifier data.
+          </li>
+        </ul>
+      </>
+    )
+  },
+  {
+    id: 'storage',
+    number: '2',
+    icon: HardDrive,
+    title: 'Local Storage & PDF Files',
+    content: (
+      <>
+        <p>To keep study materials fast and accessible across visits, the app uses:</p>
+        <ul className="list-disc pl-5 space-y-1.5 mt-2">
+          <li>
+            <strong>Local Storage:</strong> Saves bookmarks, categories, locked startup page state, and AdMob display preferences directly on your device.
+          </li>
+          <li>
+            <strong>IndexedDB:</strong> Caches attached or opened PDFs locally for faster repeat loading.
+          </li>
+          <li>
+            <strong>App Server Storage:</strong> Saves edited categories and uploaded PDFs on the app&apos;s server disk so they stay synced across sessions and devices connected to the same deployment.
+          </li>
+          <li>
+            <strong>Downloads &amp; Share Sheet:</strong> Handled directly by your device&apos;s browser or operating system.
+          </li>
+        </ul>
+        <div className="mt-3 p-3 rounded-xl bg-amber-50 border border-amber-200/80 text-amber-900 text-xs flex items-start gap-2">
+          <AlertTriangle className="w-4 h-4 text-amber-600 shrink-0 mt-0.5" />
+          <span>
+            Please do <strong>not</strong> upload PDFs containing sensitive personal documents (ID cards, medical records, bank statements, or private contact details).
+          </span>
+        </div>
+      </>
+    )
+  },
+  {
+    id: 'ads',
+    number: '3',
+    icon: Tv,
+    title: 'Google AdMob & Third-Party Services',
+    content: (
+      <>
+        <p>
+          To help keep educational resources free, CBSE 10 PYQ may display banner and interstitial ads served via <strong>Google AdMob</strong> and Google Play Services.
+        </p>
+        <p className="mt-2">
+          Third-party ad partners may use cookies, mobile advertising identifiers (such as Google Advertising ID), and similar technologies to serve, measure, and improve ads, prevent fraud, and limit ad frequency.
+        </p>
+        <div className="mt-3 space-y-1.5">
+          <a
+            href="https://policies.google.com/privacy"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 text-indigo-700 font-semibold text-xs transition-colors"
+          >
+            <span>Google Privacy Policy</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+          </a>
+          <a
+            href="https://policies.google.com/technologies/partner-sites"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 text-indigo-700 font-semibold text-xs transition-colors"
+          >
+            <span>How Google Uses Information From Partner Apps</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+          </a>
+          <a
+            href="https://support.google.com/admob/answer/6128543"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center justify-between gap-2 px-3 py-2 rounded-xl bg-slate-50 hover:bg-indigo-50 border border-slate-200/80 text-indigo-700 font-semibold text-xs transition-colors"
+          >
+            <span>Google AdMob Privacy Disclosures</span>
+            <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+          </a>
+        </div>
+      </>
+    )
+  },
+  {
+    id: 'usage',
+    number: '4',
+    icon: Database,
+    title: 'How Information Is Used',
+    content: (
+      <ul className="list-disc pl-5 space-y-1.5">
+        <li>Display Class 10 question papers, model papers, solved solutions, and study material.</li>
+        <li>Remember your bookmarks, language selection, and locked startup screen preference.</li>
+        <li>Store and render PDFs you attach to your study library.</li>
+        <li>Support free educational access through banner and interstitial ads.</li>
+        <li>Maintain stability, prevent abuse, and resolve technical issues.</li>
+      </ul>
+    )
+  },
+  {
+    id: 'sharing',
+    number: '5',
+    icon: Share2,
+    title: 'Data Sharing & Transfers',
+    content: (
+      <>
+        <p>
+          We do <strong>not</strong> sell, rent, or trade your personal information to data brokers. Limited technical or advertising data may only be processed by:
+        </p>
+        <ul className="list-disc pl-5 space-y-1.5 mt-2">
+          <li><strong>Google AdMob:</strong> Solely for delivering ads, measuring performance, and enforcing ad safety policies.</li>
+          <li><strong>Hosting &amp; Infrastructure:</strong> To operate the app and store saved categories and uploaded PDFs.</li>
+          <li><strong>Legal Compliance:</strong> When required by applicable law, court order, or valid governmental request.</li>
+        </ul>
+      </>
+    )
+  },
+  {
+    id: 'children',
+    number: '6',
+    icon: Users,
+    title: "Children's Privacy",
+    content: (
+      <>
+        <p>
+          CBSE 10 PYQ is designed for secondary school students (around Class 10) preparing for board exams. We do not knowingly collect personally identifiable information from children under 13.
+        </p>
+        <p className="mt-2">
+          Where required by Google Play Families or applicable laws (such as COPPA or GDPR-K), ad requests should follow child-safety and age-appropriate standards. Parents or guardians may contact us to request removal of any mistakenly uploaded personal data.
+        </p>
+      </>
+    )
+  },
+  {
+    id: 'security',
+    number: '7',
+    icon: Lock,
+    title: 'Data Security & Retention',
+    content: (
+      <p>
+        We take reasonable measures to protect stored study data and uploaded files from unauthorized access or accidental loss. However, no internet transmission or electronic storage method is 100% secure. Local preferences and cached PDFs remain on your device until you clear site or app storage.
+      </p>
+    )
+  },
+  {
+    id: 'choices',
+    number: '8',
+    icon: SlidersHorizontal,
+    title: 'Your Choices & Controls',
+    content: (
+      <ul className="list-disc pl-5 space-y-1.5">
+        <li>
+          <strong>Clear Local Data:</strong> Remove bookmarks, cached PDFs, and preferences by clearing browser or app storage in device settings.
+        </li>
+        <li>
+          <strong>Delete Saved Papers:</strong> Remove items directly inside the app or reset saved data via Backup &amp; Sync.
+        </li>
+        <li>
+          <strong>Ad Controls:</strong> On Android, go to <em>Settings → Google → Ads</em> to reset or delete your Advertising ID, or visit{' '}
+          <a
+            href="https://adssettings.google.com/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-indigo-700 font-semibold underline hover:text-indigo-900"
+          >
+            Google Ad Settings
+          </a>
+          .
+        </li>
+      </ul>
+    )
+  },
+  {
+    id: 'disclaimer',
+    number: '9',
+    icon: BookOpen,
+    title: 'Educational Disclaimer',
+    content: (
+      <p>
+        CBSE 10 PYQ is an independent educational study app and is <strong>not</strong> officially affiliated with, sponsored by, or endorsed by CBSE, NCERT, or any State Board or government examination authority. Please verify official exam schedules, marking schemes, and circulars on official board websites.
+      </p>
+    )
+  },
+  {
+    id: 'updates',
+    number: '10',
+    icon: RefreshCw,
+    title: 'Changes to This Policy',
+    content: (
+      <p>
+        We may update this Privacy Policy periodically to reflect new features or changes in legal and advertising requirements. Updates will be reflected here and on the standalone HTML policy page with a revised Last Updated date.
+      </p>
+    )
+  },
+  {
+    id: 'contact',
+    number: '11',
+    icon: Mail,
+    title: 'Contact Us',
+    content: (
+      <>
+        <p>
+          For questions, copyright takedown notices, or data deletion requests regarding CBSE 10 PYQ, please contact:
+        </p>
+        <div className="mt-3 rounded-xl bg-slate-50 border border-slate-200 p-3.5 text-xs space-y-1">
+          <p className="text-slate-700">
+            <strong>App:</strong> CBSE 10 PYQ
+          </p>
+          <p className="text-slate-700">
+            <strong>Email:</strong>{' '}
+            <a
+              href="mailto:support@cbse10pyq.app"
+              className="text-indigo-700 font-semibold underline hover:text-indigo-900"
+            >
+              support@cbse10pyq.app
+            </a>
+          </p>
+          <p className="text-slate-600">
+            <strong>Standalone HTML:</strong> <code>/privacy-policy.html</code>
+          </p>
+        </div>
+      </>
+    )
+  }
+];
+
+export const PrivacyPolicyScreen: React.FC<PrivacyPolicyScreenProps> = ({ onBack }) => {
+  const [copiedHtml, setCopiedHtml] = useState(false);
+
+  const handleCopyHtml = async () => {
+    try {
+      const res = await fetch('/privacy-policy.html');
+      if (!res.ok) return;
+      const html = await res.text();
+      await navigator.clipboard.writeText(html);
+      setCopiedHtml(true);
+      setTimeout(() => setCopiedHtml(false), 2500);
+    } catch (err) {
+      console.error('Failed to copy privacy policy HTML:', err);
+    }
+  };
+
+  return (
+    <div className="flex-1 flex flex-col bg-slate-50 min-h-screen">
+      {/* Header matching AppBar aesthetic */}
+      <header className="sticky top-0 z-30 bg-gradient-to-r from-blue-700 via-indigo-700 to-violet-800 text-white shadow-md border-b border-indigo-500/20">
+        <div className="flex items-center justify-between h-14 px-4 sm:px-6 max-w-4xl mx-auto w-full">
+          <button
+            onClick={onBack}
+            aria-label="Go Back"
+            className="w-10 h-10 -ml-1 flex items-center justify-center rounded-full hover:bg-white/20 active:bg-white/30 transition-colors cursor-pointer"
+          >
+            <ArrowLeft className="w-6 h-6 text-white stroke-[2.4]" />
+          </button>
+
+          <h1 className="flex-1 text-center font-bold text-base sm:text-lg text-white tracking-wide truncate px-2">
+            Privacy Policy
+          </h1>
+
+          <a
+            href="/privacy-policy.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            title="Open standalone HTML Privacy Policy"
+            aria-label="Open standalone HTML Privacy Policy"
+            className="w-10 h-10 flex items-center justify-center rounded-full hover:bg-white/20 active:bg-white/30 transition-colors"
+          >
+            <ExternalLink className="w-5 h-5 text-white" />
+          </a>
+        </div>
+      </header>
+
+      {/* Scrollable Body */}
+      <main className="flex-1 overflow-y-auto px-4 py-4 sm:px-6 max-w-4xl mx-auto w-full space-y-4 pb-10">
+        {/* Intro Hero Card */}
+        <div className="bg-white rounded-2xl border border-slate-200/90 shadow-xs overflow-hidden">
+          <div className="bg-gradient-to-br from-indigo-50 via-blue-50 to-violet-50 p-5 border-b border-indigo-100/80">
+            <div className="flex items-start gap-3">
+              <div className="w-11 h-11 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                <ShieldCheck className="w-6 h-6 stroke-[2.2]" />
+              </div>
+              <div className="min-w-0">
+                <h2 className="text-lg font-extrabold text-slate-900 leading-tight">
+                  CBSE 10 PYQ Privacy Policy
+                </h2>
+                <p className="text-xs text-slate-600 mt-1 leading-relaxed">
+                  Effective Date: <strong>December 29, 2026</strong> · Last Updated: <strong>December 29, 2026</strong>
+                </p>
+              </div>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mt-4">
+              <div className="bg-white/90 rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 text-xs text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>No Login Required</span>
+              </div>
+              <div className="bg-white/90 rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 text-xs text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>On-Device Bookmarks</span>
+              </div>
+              <div className="bg-white/90 rounded-xl p-2.5 border border-indigo-100 flex items-center gap-2 text-xs text-slate-700 font-medium">
+                <CheckCircle2 className="w-4 h-4 text-emerald-600 shrink-0" />
+                <span>AdMob Disclosed</span>
+              </div>
+            </div>
+          </div>
+
+          <div className="p-4 flex flex-wrap items-center justify-between gap-2 bg-white">
+            <p className="text-xs text-slate-500">
+              Need the standalone HTML file for Google Play Console or web hosting?
+            </p>
+            <div className="flex flex-wrap items-center gap-2">
+              <button
+                type="button"
+                onClick={handleCopyHtml}
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-slate-700 bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 px-3 py-1.5 rounded-xl transition-colors cursor-pointer"
+              >
+                {copiedHtml ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-600" />
+                    <span className="text-emerald-700">Copied!</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5" />
+                    <span>Copy HTML</span>
+                  </>
+                )}
+              </button>
+              <a
+                href="/privacy-policy.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-700 bg-indigo-50 hover:bg-indigo-100 border border-indigo-200/80 px-3 py-1.5 rounded-xl transition-colors"
+              >
+                <ExternalLink className="w-3.5 h-3.5" />
+                <span>View HTML</span>
+              </a>
+              <a
+                href="/privacy-policy.html"
+                download="privacy-policy.html"
+                className="inline-flex items-center gap-1.5 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 px-3 py-1.5 rounded-xl shadow-xs transition-colors"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download HTML</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        {/* Policy Sections */}
+        <div className="space-y-3">
+          {POLICY_SECTIONS.map((section) => {
+            const Icon = section.icon;
+            return (
+              <section
+                key={section.id}
+                className="bg-white rounded-2xl border border-slate-200/90 shadow-xs p-4 sm:p-5"
+              >
+                <div className="flex items-center gap-2.5 mb-2.5">
+                  <div className="w-8 h-8 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center shrink-0">
+                    <Icon className="w-4 h-4 stroke-[2.2]" />
+                  </div>
+                  <h3 className="text-sm sm:text-base font-bold text-slate-900">
+                    {section.number}. {section.title}
+                  </h3>
+                </div>
+                <div className="text-xs sm:text-sm text-slate-600 leading-relaxed">
+                  {section.content}
+                </div>
+              </section>
+            );
+          })}
+        </div>
+
+        {/* Bottom Back Button */}
+        <div className="pt-2 flex justify-center">
+          <button
+            onClick={onBack}
+            className="inline-flex items-center gap-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm active:scale-95 transition-all cursor-pointer"
+          >
+            <ArrowLeft className="w-4 h-4" />
+            <span>Back to CBSE 10 PYQ</span>
+          </button>
+        </div>
+      </main>
+    </div>
+  );
+};
